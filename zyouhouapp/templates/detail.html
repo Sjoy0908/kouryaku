@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}News_detail{% endblock  %}
+
+        {% block contents %}
+        <br>
+        <div class="container">
+            <div class="row">
+                <div class="col offset-3">
+                    <h2>{{object.title}}</h2>
+                    <p>{{object.content}}</p>
+                    <br>
+                    <p>{{object_posted_at}}に投稿</p>
+                    <p><img src="{{object.image1.url}}"></img></p>
+                    
+                    {% if request.user == object.user %}
+                    <form method="POST">
+                    <a href="{% url "zyouhouapp:news_delete" object.pk %}"
+                    class = "btn btn-primary my-2">削除する</a>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>    
+        {% endblock  %}
